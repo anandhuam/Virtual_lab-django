@@ -1,0 +1,99 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+      <!-- Message alert in top right -->
+  {% if messages %}
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" id="messageAlert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+    <h3 class="mb-4 text-primary fw-bold">
+        🧾 Submitted Lab Experiments
+    </h3>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle text-center bg-white">
+            <thead class="table-primary text-dark">
+                <tr class="align-middle">
+                    <th>👨‍🎓 Student</th>
+                    <th>🔬 Experiment</th>
+                    <th>📁 Files</th>
+                    <th>✍️ Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for submission in submissions %}
+                    <tr>
+                        <!-- Student Details -->
+                        <td class="text-start p-3">
+                            <span class="fw-bold text-dark">{{ submission.user.name }}</span><br>
+                            <span class="badge bg-info text-dark">{{ submission.user.department }}</span><br>
+                            <span class="badge bg-secondary">Semester {{ submission.user.semester }}</span><br>
+                            <small class="text-muted">📧 {{ submission.user.email }}</small>
+                        </td>
+
+                        <!-- Experiment Details -->
+                        <td class="text-start p-3">
+                            <p><strong>📌 Title:</strong> {{ submission.title }}</p>
+                            <p><strong>🎯 Objective:</strong> {{ submission.objective }}</p>
+                            <p><strong>📋 Procedure:</strong> {{ submission.procedure }}</p>
+                            <p><strong>📊 Results:</strong> {{ submission.results }}</p>
+                        </td>
+
+                        <!-- Files -->
+                        <td class="p-3">
+                            {% if submission.image %}
+                                <a href="{{ submission.image.url }}" target="_blank" class="btn btn-outline-primary btn-sm mb-2 w-100">
+                                    🖼️ View Image
+                                </a><br>
+                            {% endif %}
+                            {% if submission.file_upload %}
+                                <a href="{{ submission.file_upload.url }}" download class="btn btn-outline-success btn-sm w-100">
+                                    📥 Download File
+                                </a>
+                            {% else %}
+                                <span class="text-muted">No files uploaded</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Reply Form -->
+                        <td class="p-3">
+                            <form method="POST" action="{% url 'add_reply' %}">
+                                {% csrf_token %}
+                                <input type="text" name="experiment_id" value="{{submission.experiment_id}}" hidden>
+                                <textarea name="reply" class="form-control mb-2" rows="3" placeholder="Enter your reply..." required></textarea>
+                                <button type="submit" class="btn btn-sm btn-success w-100">📨 Send Reply</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-5">
+                            🚫 No submissions found.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+  <!-- Auto-hide message script -->
+  <script>
+    setTimeout(function () {
+      const alert = document.getElementById('messageAlert');
+      if (alert) {
+        alert.classList.remove('show');
+        alert.classList.add('hide');
+      }
+    }, 3000); // 3000 ms = 3 seconds
+  </script>
+
+{% endblock content %}

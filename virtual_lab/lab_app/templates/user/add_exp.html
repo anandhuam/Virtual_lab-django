@@ -1,0 +1,101 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+<body class="bg-dark">
+
+  <!-- Message alert in top right -->
+  {% if messages %}
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" id="messageAlert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body p-5" style="background-color: rgb(216, 190, 155);">
+            <h3 class="card-title text-center mb-4 text-primary">🧪 Submit Lab Experiment Report</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+
+              <!-- Title -->
+              <div class="form-floating mb-3">
+                <input type="text" name="title" id="title" class="form-control" placeholder="Title" required>
+                <label for="title"><i class="bi bi-journal-text me-1"></i>Title</label>
+              </div>
+
+              <!-- Objective -->
+              <div class="form-floating mb-3">
+                <textarea name="objective" id="objective" class="form-control" placeholder="Objective" style="height: 100px;" required></textarea>
+                <label for="objective"><i class="bi bi-bullseye me-1"></i>Objective</label>
+              </div>
+
+              <!-- Procedure -->
+              <div class="form-floating mb-3">
+                <textarea name="procedure" id="procedure" class="form-control" placeholder="Procedure" style="height: 120px;" required></textarea>
+                <label for="procedure"><i class="bi bi-gear-wide-connected me-1"></i>Procedure</label>
+              </div>
+
+              <!-- Results -->
+              <div class="form-floating mb-3">
+                <textarea name="results" id="results" class="form-control" placeholder="Results" style="height: 120px;" required></textarea>
+                <label for="results"><i class="bi bi-bar-chart-line me-1"></i>Results</label>
+              </div>
+
+              <!-- Upload Image -->
+              <div class="mb-3">
+                <label for="image" class="form-label"><i class="bi bi-image me-1"></i>Upload Image (optional)</label>
+                <input type="file" name="image" id="image" accept="image/*" class="form-control">
+              </div>
+
+              <!-- Upload File -->
+              <div class="mb-3">
+                <label for="file_upload" class="form-label"><i class="bi bi-paperclip me-1"></i>Upload File (optional)</label>
+                <input type="file" name="file_upload" id="file_upload" class="form-control">
+              </div>
+
+              <!-- Teacher Selection -->
+              <div class="mb-4">
+                <label for="teacher" class="form-label"><i class="bi bi-person-check me-1"></i>Select Teacher</label>
+                <select name="teacher" id="teacher" class="form-select" required>
+                  <option value="">-- Select a Teacher --</option>
+                  {% for teacher in teachers %}
+                    <option value="{{ teacher.teacher_id }}">{{ teacher.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm rounded-pill px-5">
+                  <i class="bi bi-send-fill me-1"></i> Submit Report
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-hide message script -->
+  <script>
+    setTimeout(function () {
+      const alert = document.getElementById('messageAlert');
+      if (alert) {
+        alert.classList.remove('show');
+        alert.classList.add('hide');
+      }
+    }, 3000); // 3000 ms = 3 seconds
+  </script>
+
+</body>
+{% endblock content %}

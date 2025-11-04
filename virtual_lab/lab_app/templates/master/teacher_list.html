@@ -1,0 +1,100 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Header Row -->
+    <div class="row align-items-center mb-4">
+        <div class="col-md-6">
+            <h2 class="text-primary mb-0">
+                <i class="bi bi-person-badge-fill me-2"></i>Teacher List
+            </h2>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <a href="{% url 'teacher_register' %}" class="btn btn-success">
+                <i class="bi bi-person-plus-fill me-1"></i> Add Teacher
+            </a>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div id="auto-dismiss-alert" class="alert alert-success alert-dismissible fade show text-center" role="alert">
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <script>
+        setTimeout(function () {
+            const alertBox = document.getElementById('auto-dismiss-alert');
+            if (alertBox) {
+                alertBox.classList.remove('show');
+            }
+        }, 3000);
+    </script>
+    {% endif %}
+
+    <!-- Teachers Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Department</th>
+                    <th>Contact Info</th>
+                    <th><i class="bi bi-gear-fill"></i> Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in data %}
+                <tr>
+                    <td class="text-center fw-bold">{{ forloop.counter }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            {% if teacher.profile_picture %}
+                            <img src="{{ teacher.profile_picture.url }}" alt="Profile" class="rounded-circle me-2"
+                                width="50" height="50">
+                            {% else %}
+                            <i class="bi bi-person-circle fs-2 text-secondary me-2"></i>
+                            {% endif %}
+                            <span> {{ teacher.name }}</span>
+                        </div>
+                    </td>
+
+                    <td class="text-center">
+                        {% if teacher.gender == "Male" %}
+                        Male
+                        {% elif teacher.gender == "Female" %}
+                        Female
+                        {% else %}
+                        <i class="bi bi-gender-ambiguous text-secondary"></i> {{ teacher.gender }}
+                        {% endif %}
+                    </td>
+                    <td>{{ teacher.department }}</td>
+                    <td>
+                        <p class="mb-1"><i class="bi bi-geo-alt-fill text-success me-1"></i> {{ teacher.address }}</p>
+                        <p class="mb-1"><i class="bi bi-envelope-fill text-primary me-1"></i> {{ teacher.email }}</p>
+                        <p class="mb-0"><i class="bi bi-telephone-fill text-danger me-1"></i> {{ teacher.phone_number }}
+                        </p>
+                    </td>
+                    <td class="text-center">
+                        <a href="{% url 'teacher_delete' %}?id={{teacher.teacher_id}}" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Are you sure you want to delete this teacher?')">
+                            <i class="bi bi-trash-fill"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center">No teacher records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

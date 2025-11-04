@@ -1,0 +1,58 @@
+{% extends "Master/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-4" style="background-color: #002f4b; color: white;">
+    <div class="container text-center">
+        <div class="mb-2">
+            <span class="fs-1">🧪</span>
+        </div>
+        <h2 class="fw-bold mb-2">Virtual Lab Admin Panel</h2>
+        <p class="mb-0">Efficiently manage students, teachers, and academic feedback.</p>
+    </div>
+</section>
+
+<!-- Admin Features Section -->
+<section class="py-5  bg-section-img">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Manage Students -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center">
+                    <div class="card-body py-4">
+                        <i class="bi bi-person-lines-fill fs-1 text-success mb-3"></i>
+                        <h6 class="card-title mb-3">Manage Students</h6>
+                        <a href="{% url 'students' %}" class="btn btn-outline-success btn-sm px-4">Manage</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Teachers -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center">
+                    <div class="card-body py-4">
+                        <i class="bi bi-person-badge-fill fs-1 text-success mb-3"></i>
+                        <h6 class="card-title mb-3">Manage Teachers</h6>
+                        <a href="{% url 'teacher_list' %}" class="btn btn-outline-success btn-sm px-4">Manage</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Feedback -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100 text-center">
+                    <div class="card-body py-4">
+                        <i class="bi bi-chat-left-dots-fill fs-1 text-success mb-3"></i>
+                        <h6 class="card-title mb-3">Manage Feedback</h6>
+                        <a href="{% url 'reply_feedback' %}" class="btn btn-outline-success btn-sm px-4">Manage</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

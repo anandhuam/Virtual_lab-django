@@ -1,0 +1,106 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 40px;
+    }
+
+    .works-container {
+        max-width: 900px;
+        margin: auto;
+        background-color: #ffffff;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .work-item {
+        border-bottom: 1px solid #e0e0e0;
+        padding: 15px 0;
+        cursor: pointer;
+    }
+
+    .work-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2980b9;
+        margin: 0;
+        transition: color 0.3s;
+    }
+
+    .work-title:hover {
+        color: #1c5982;
+    }
+
+    .work-details {
+        margin-top: 10px;
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .work-description {
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .teacher-info span {
+        display: block;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .no-works {
+        text-align: center;
+        color: #999;
+        font-size: 16px;
+        margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h1>📬 Shared Experiment Works</h1>
+
+<div class="works-container">
+    {% if works %}
+        {% for work in works %}
+            <div class="work-item" onclick="toggleDetails('details-{{ forloop.counter }}')">
+                <p class="work-title">📄 {{ work.title }}</p>
+
+                <div id="details-{{ forloop.counter }}" class="work-details">
+                    <div class="work-description">{{ work.description }}</div>
+                    <div class="teacher-info">
+                        <span><strong>Teacher:</strong> {{ work.teacher.name }}</span>
+                        <span><strong>Email:</strong> {{ work.teacher.email }}</span>
+                        <span><strong>Department:</strong> {{ work.teacher.department }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-works">No works have been shared by teachers yet.</div>
+    {% endif %}
+</div>
+
+<script>
+    function toggleDetails(id) {
+        const element = document.getElementById(id);
+        const isVisible = element.style.display === "block";
+        element.style.display = isVisible ? "none" : "block";
+    }
+</script>
+
+{% endblock %}

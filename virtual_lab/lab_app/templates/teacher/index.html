@@ -1,0 +1,121 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Carousel Start -->
+<div class="container-fluid header-carousel px-0 mb-5">
+   <div id="header-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        <!-- First Slide -->
+        <div class="carousel-item active">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Image Left -->
+                    <div class="col-lg-7">
+                        <img class="img-fluid w-100 rounded" src="{% static 'user/img/logg.jpeg' %}" alt="Virtual Lab">
+                    </div>
+                    <!-- Text Right -->
+                    <div class="col-lg-5 text-end text-lg-start">
+                        <h1 class="display-4 text-dark animated slideInRight mb-3">Welcome to Virtual Lab</h1>
+                        <p class="animated slideInRight">
+                            A modern academic platform to manage lab experiments, share reports, and collaborate with teachers and peers from anywhere.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Slide -->
+        <div class="carousel-item">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Text Left -->
+                    <div class="col-lg-5 text-start text-lg-end">
+                        <h1 class="display-4 text-dark animated slideInLeft mb-3">Collaborate, Submit, Learn</h1>
+                        <p class="animated slideInLeft">
+                            Virtual Lab allows students to upload experiment reports, receive feedback, and access shared lab resources.
+                        </p>
+                    </div>
+                    <!-- Image Right -->
+                    <div class="col-lg-7">
+                        <img class="img-fluid w-100 rounded" src="{% static 'user/img/log.jpeg' %}" alt="Collaborate Lab">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+</div>
+<!-- Carousel End -->
+
+<!-- About Start -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <div class="row g-0">
+                    <div class="col-6">
+                        <img class="img-fluid" src="{% static 'user/img/about-1.jpg' %}">
+                    </div>
+                    <div class="col-6">
+                        <img class="img-fluid" src="{% static 'user/img/about-2.jpg' %}">
+                    </div>
+                    <div class="col-6">
+                        <img class="img-fluid" src="{% static 'user/img/about-3.jpg' %}">
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-primary w-100 h-100 mt-n5 ms-n5 d-flex flex-column align-items-center justify-content-center">
+                            <div class="icon-box-light">
+                                <i class="bi bi-award text-dark"></i>
+                            </div>
+                            <h1 class="display-1 text-white mb-0" data-toggle="counter-up">25</h1>
+                            <small class="fs-5 text-white">Institutions Using</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h1 class="display-6 mb-4">Empowering Students with Digital Lab Tools</h1>
+                <p class="mb-4">
+                    Virtual Lab streamlines the academic process by digitizing lab report submission, review, and resource sharing. Designed for MCA and STEM students, it enhances learning beyond physical labs.
+                </p>
+                <div class="row g-4 g-sm-5 justify-content-center">
+                    <div class="col-sm-6">
+                        <div class="about-fact btn-square flex-column rounded-circle bg-primary ms-sm-auto">
+                            <p class="text-white mb-0">Reports Uploaded</p>
+                            <h1 class="text-white mb-0" data-toggle="counter-up">9999</h1>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 text-start">
+                        <div class="about-fact btn-square flex-column rounded-circle bg-secondary me-sm-auto">
+                            <p class="text-white mb-0">Experiments Shared</p>
+                            <h1 class="text-white mb-0" data-toggle="counter-up">9999</h1>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="about-fact mt-n130 btn-square flex-column rounded-circle bg-dark mx-sm-auto">
+                            <p class="text-white mb-0">Active Users</p>
+                            <h1 class="text-white mb-0" data-toggle="counter-up">9999</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+{% endblock content %}

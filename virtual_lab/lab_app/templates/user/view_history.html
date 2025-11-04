@@ -1,0 +1,51 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<body class="bg-dark text-light">
+  <div class="container mt-5">
+    <h2 class="text-center mb-4 text-info">🧾 Your Submitted Experiment History</h2>
+
+    {% if data %}
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered table-dark align-middle text-center">
+          <thead class="table-secondary text-dark">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Objective</th>
+              <th>Procedure</th>
+              <th>Results</th>
+              <th>Teacher Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for exp in data %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ exp.title }}</td>
+                <td>{{ exp.objective }}</td>
+                <td>{{ exp.procedure }}</td>
+                <td>{{ exp.results }}</td>
+                <td>
+                  <small>Teacher :{{ exp.teacher.name }} </small> <br>
+                  {% if exp.reply %}
+                    <span class="text-success">{{ exp.reply }}</span>
+                  {% else %}
+                    <span class="text-warning">⏳ Awaiting reply</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info text-center mt-4" role="alert">
+        No experiment reports submitted yet.
+      </div>
+    {% endif %}
+  </div>
+</body>
+
+{% endblock %}

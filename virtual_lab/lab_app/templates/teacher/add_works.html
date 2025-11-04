@@ -1,0 +1,178 @@
+{% extends 'teacher/header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        padding: 40px 20px;
+    }
+
+    h1, h2 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-container, .work-list {
+        background: #ffffff;
+        padding: 30px;
+        margin: 0 auto 30px;
+        border-radius: 10px;
+        max-width: 850px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 15px;
+        color: #333;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        border: 1px solid #d1d1d1;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 15px;
+        background-color: #fafafa;
+        transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+        border-color: #3498db;
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .btn-submit {
+        background-color: #2980b9;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: #21699a;
+    }
+
+    .message {
+        padding: 14px 20px;
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        border-radius: 6px;
+        margin: 20px auto;
+        max-width: 850px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .work-item {
+        border-bottom: 1px solid #eee;
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s;
+    }
+
+    .work-item:hover {
+        background-color: #f9f9f9;
+    }
+
+    .work-details {
+        flex: 1;
+        padding-right: 20px;
+    }
+
+    .work-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .work-description {
+        margin-top: 6px;
+        color: #555;
+    }
+
+    .delete-btn {
+        background-color: #e74c3c;
+        color: white;
+        padding: 8px 14px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+    }
+
+    .delete-btn:hover {
+        background-color: #c0392b;
+    }
+
+    @media (max-width: 600px) {
+        .work-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .delete-btn {
+            margin-top: 10px;
+        }
+    }
+</style>
+
+<h1>Add Student Experiment Work</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="form-container">
+    <form method="post">
+        {% csrf_token %}
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" required></textarea>
+
+        <button type="submit" class="btn-submit">➕ Add Work</button>
+    </form>
+</div>
+
+<div class="work-list">
+    <h2>📚 My Added Works</h2>
+    {% if data %}
+        {% for work in data %}
+            <div class="work-item">
+                <div class="work-details">
+                    <div class="work-title">{{ work.title }}</div>
+                    <div class="work-description">{{ work.description }}</div>
+                </div>
+                <a href="{% url 'delete_work' %}?work_id={{work.work_id}}" class="delete-btn">🗑 Delete</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color: #777;">No works added yet.</p>
+    {% endif %}
+</div>
+
+{% endblock content %}
